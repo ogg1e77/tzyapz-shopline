@@ -9,6 +9,7 @@
 <bpmn:messageFlow id="mf_q6_p12" name="Відмова" sourceRef="q6" targetRef="p12"/>
 <bpmn:messageFlow id="mf_q5_w1" name="Поставка" sourceRef="q5" targetRef="w1"/>
 </bpmn:collaboration>
+<bpmn:dataStore id="ds1_ds" name="Залишки товарів"/>
 <bpmn:process id="proc_pm" isExecutable="false">
 <bpmn:laneSet id="ls_pm">
 <bpmn:lane id="ls" name="Система"><bpmn:flowNodeRef>p1</bpmn:flowNodeRef><bpmn:flowNodeRef>p2</bpmn:flowNodeRef><bpmn:flowNodeRef>p3</bpmn:flowNodeRef><bpmn:flowNodeRef>p4</bpmn:flowNodeRef><bpmn:flowNodeRef>p14</bpmn:flowNodeRef><bpmn:flowNodeRef>p15</bpmn:flowNodeRef></bpmn:lane>
@@ -36,7 +37,7 @@
 <bpmn:task id="w4" name="Оформити рекламацію постачальнику"><bpmn:incoming>sf_w3_w4</bpmn:incoming><bpmn:outgoing>sf_w4_w5</bpmn:outgoing></bpmn:task>
 <bpmn:exclusiveGateway id="w5"><bpmn:incoming>sf_w3_w5</bpmn:incoming><bpmn:incoming>sf_w4_w5</bpmn:incoming><bpmn:outgoing>sf_w5_p14</bpmn:outgoing></bpmn:exclusiveGateway>
 <bpmn:task id="p14" name="Оновити залишки і статус «в наявності»"><bpmn:incoming>sf_w5_p14</bpmn:incoming><bpmn:outgoing>sf_p14_p15</bpmn:outgoing><bpmn:dataOutputAssociation id="dout_p14_ds1"><bpmn:targetRef>ds1</bpmn:targetRef></bpmn:dataOutputAssociation></bpmn:task>
-<bpmn:dataStore id="ds1_ds" name="Залишки товарів"/><bpmn:dataStoreReference id="ds1" name="Залишки товарів" dataStoreRef="ds1_ds"/>
+<bpmn:dataStoreReference id="ds1" name="Залишки товарів" dataStoreRef="ds1_ds"/>
 <bpmn:endEvent id="p15" name="Залишки оновлено"><bpmn:incoming>sf_p14_p15</bpmn:incoming></bpmn:endEvent>
 <bpmn:sequenceFlow id="sf_p1_p3" sourceRef="p1" targetRef="p3"/>
 <bpmn:sequenceFlow id="sf_p2_p3" sourceRef="p2" targetRef="p3"/>
@@ -80,42 +81,42 @@
 <bpmndi:BPMNShape id="sh_lm" bpmnElement="lm" isHorizontal="true"><dc:Bounds x="190" y="250" width="2710" height="220"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_lw" bpmnElement="lw" isHorizontal="true"><dc:Bounds x="190" y="470" width="2710" height="260"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_part_pp" bpmnElement="part_pp" isHorizontal="true"><dc:Bounds x="160" y="790" width="2740" height="240"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p1" bpmnElement="p1"><dc:Bounds x="282" y="57" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p2" bpmnElement="p2"><dc:Bounds x="282" y="152" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p1" bpmnElement="p1"><dc:Bounds x="282" y="57" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="275.3" y="99" width="49.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p2" bpmnElement="p2"><dc:Bounds x="282" y="152" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="250.5" y="194" width="99" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p3" bpmnElement="p3" isMarkerVisible="true"><dc:Bounds x="385" y="97" width="50" height="50"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p4" bpmnElement="p4"><dc:Bounds x="475" y="87" width="130" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_dd1" bpmnElement="dd1"><dc:Bounds x="522" y="175" width="36" height="50"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_an1" bpmnElement="an1"><dc:Bounds x="660" y="148" width="170" height="84"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p5" bpmnElement="p5"><dc:Bounds x="680" y="325" width="130" height="70"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p6" bpmnElement="p6"><dc:Bounds x="865" y="335" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p6" bpmnElement="p6"><dc:Bounds x="865" y="335" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="795.4" y="392" width="86.6" height="43"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p7" bpmnElement="p7"><dc:Bounds x="1005" y="265" width="150" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p8" bpmnElement="p8"><dc:Bounds x="1125" y="390" width="150" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p9" bpmnElement="p9"><dc:Bounds x="1315" y="335" width="50" height="50"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p10" bpmnElement="p10"><dc:Bounds x="1435" y="335" width="50" height="50"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p11" bpmnElement="p11"><dc:Bounds x="1562" y="342" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p12" bpmnElement="p12"><dc:Bounds x="1662" y="282" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p13" bpmnElement="p13"><dc:Bounds x="1802" y="282" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_w1" bpmnElement="w1"><dc:Bounds x="1902" y="532" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p10" bpmnElement="p10"><dc:Bounds x="1435" y="335" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1413.6" y="392" width="92.8" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p11" bpmnElement="p11"><dc:Bounds x="1562" y="342" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1536.7" y="311" width="86.6" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p12" bpmnElement="p12"><dc:Bounds x="1662" y="282" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1652.2" y="251" width="55.6" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p13" bpmnElement="p13"><dc:Bounds x="1802" y="282" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1779.8" y="324" width="80.4" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_w1" bpmnElement="w1"><dc:Bounds x="1902" y="532" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1864.3" y="514" width="111.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_w2" bpmnElement="w2"><dc:Bounds x="1995" y="515" width="130" height="70"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_w3" bpmnElement="w3" isMarkerVisible="true"><dc:Bounds x="2175" y="525" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_w3" bpmnElement="w3" isMarkerVisible="true"><dc:Bounds x="2175" y="525" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2156.7" y="495" width="86.6" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_w4" bpmnElement="w4"><dc:Bounds x="2275" y="625" width="130" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_w5" bpmnElement="w5" isMarkerVisible="true"><dc:Bounds x="2455" y="525" width="50" height="50"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_p14" bpmnElement="p14"><dc:Bounds x="2550" y="87" width="140" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_ds1" bpmnElement="ds1"><dc:Bounds x="2595" y="180" width="50" height="50"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_p15" bpmnElement="p15"><dc:Bounds x="2752" y="104" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_q1" bpmnElement="q1"><dc:Bounds x="1062" y="842" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_q2" bpmnElement="q2" isMarkerVisible="true"><dc:Bounds x="1185" y="835" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_p15" bpmnElement="p15"><dc:Bounds x="2752" y="104" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2717.4" y="146" width="105.2" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_q1" bpmnElement="q1"><dc:Bounds x="1062" y="842" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1018.1" y="884" width="123.8" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_q2" bpmnElement="q2" isMarkerVisible="true"><dc:Bounds x="1185" y="835" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1154.3" y="818" width="111.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_q3" bpmnElement="q3"><dc:Bounds x="1520" y="825" width="120" height="70"/></bpmndi:BPMNShape>
 <bpmndi:BPMNShape id="sh_q4" bpmnElement="q4"><dc:Bounds x="1750" y="825" width="120" height="70"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_q5" bpmnElement="q5"><dc:Bounds x="1902" y="842" width="36" height="36"/></bpmndi:BPMNShape>
-<bpmndi:BPMNShape id="sh_q6" bpmnElement="q6"><dc:Bounds x="1662" y="932" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_q5" bpmnElement="q5"><dc:Bounds x="1902" y="842" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1879.8" y="884" width="80.4" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="sh_q6" bpmnElement="q6"><dc:Bounds x="1662" y="932" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1655.3" y="974" width="49.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
 <bpmndi:BPMNEdge id="e_sf_p1_p3" bpmnElement="sf_p1_p3"><di:waypoint x="318" y="75"/><di:waypoint x="410" y="75"/><di:waypoint x="410" y="97"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p2_p3" bpmnElement="sf_p2_p3"><di:waypoint x="318" y="170"/><di:waypoint x="410" y="170"/><di:waypoint x="410" y="147"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p3_p4" bpmnElement="sf_p3_p4"><di:waypoint x="435" y="122"/><di:waypoint x="475" y="122"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p4_p5" bpmnElement="sf_p4_p5"><di:waypoint x="605" y="122"/><di:waypoint x="642.5" y="122"/><di:waypoint x="642.5" y="360"/><di:waypoint x="680" y="360"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p5_p6" bpmnElement="sf_p5_p6"><di:waypoint x="810" y="360"/><di:waypoint x="865" y="360"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_p6_p7" bpmnElement="sf_p6_p7"><di:waypoint x="890" y="335"/><di:waypoint x="890" y="300"/><di:waypoint x="1005" y="300"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_p6_p8" bpmnElement="sf_p6_p8"><di:waypoint x="890" y="385"/><di:waypoint x="890" y="425"/><di:waypoint x="1125" y="425"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_p6_p7" bpmnElement="sf_p6_p7"><di:waypoint x="890" y="335"/><di:waypoint x="890" y="300"/><di:waypoint x="1005" y="300"/><bpmndi:BPMNLabel><dc:Bounds x="904" y="282" width="123.8" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_p6_p8" bpmnElement="sf_p6_p8"><di:waypoint x="890" y="385"/><di:waypoint x="890" y="425"/><di:waypoint x="1125" y="425"/><bpmndi:BPMNLabel><dc:Bounds x="904" y="407" width="130" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p7_p9" bpmnElement="sf_p7_p9"><di:waypoint x="1155" y="300"/><di:waypoint x="1340" y="300"/><di:waypoint x="1340" y="335"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p8_p9" bpmnElement="sf_p8_p9"><di:waypoint x="1275" y="425"/><di:waypoint x="1340" y="425"/><di:waypoint x="1340" y="385"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p9_p10" bpmnElement="sf_p9_p10"><di:waypoint x="1365" y="360"/><di:waypoint x="1435" y="360"/></bpmndi:BPMNEdge>
@@ -125,21 +126,21 @@
 <bpmndi:BPMNEdge id="e_sf_p12_p13" bpmnElement="sf_p12_p13"><di:waypoint x="1698" y="300"/><di:waypoint x="1802" y="300"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_w1_w2" bpmnElement="sf_w1_w2"><di:waypoint x="1938" y="550"/><di:waypoint x="1995" y="550"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_w2_w3" bpmnElement="sf_w2_w3"><di:waypoint x="2125" y="550"/><di:waypoint x="2175" y="550"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_w3_w5" bpmnElement="sf_w3_w5"><di:waypoint x="2225" y="550"/><di:waypoint x="2455" y="550"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_w3_w4" bpmnElement="sf_w3_w4"><di:waypoint x="2200" y="575"/><di:waypoint x="2200" y="660"/><di:waypoint x="2275" y="660"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_w3_w5" bpmnElement="sf_w3_w5"><di:waypoint x="2225" y="550"/><di:waypoint x="2455" y="550"/><bpmndi:BPMNLabel><dc:Bounds x="2239" y="532" width="18.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_w3_w4" bpmnElement="sf_w3_w4"><di:waypoint x="2200" y="575"/><di:waypoint x="2200" y="660"/><di:waypoint x="2275" y="660"/><bpmndi:BPMNLabel><dc:Bounds x="2206" y="583" width="24.6" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_w4_w5" bpmnElement="sf_w4_w5"><di:waypoint x="2405" y="660"/><di:waypoint x="2480" y="660"/><di:waypoint x="2480" y="575"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_w5_p14" bpmnElement="sf_w5_p14"><di:waypoint x="2480" y="525"/><di:waypoint x="2480" y="122"/><di:waypoint x="2550" y="122"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_p14_p15" bpmnElement="sf_p14_p15"><di:waypoint x="2690" y="122"/><di:waypoint x="2752" y="122"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_q1_q2" bpmnElement="sf_q1_q2"><di:waypoint x="1098" y="860"/><di:waypoint x="1185" y="860"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_q2_q3" bpmnElement="sf_q2_q3"><di:waypoint x="1235" y="860"/><di:waypoint x="1520" y="860"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_sf_q2_q6" bpmnElement="sf_q2_q6"><di:waypoint x="1210" y="885"/><di:waypoint x="1210" y="950"/><di:waypoint x="1662" y="950"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_q2_q3" bpmnElement="sf_q2_q3"><di:waypoint x="1235" y="860"/><di:waypoint x="1520" y="860"/><bpmndi:BPMNLabel><dc:Bounds x="1249" y="842" width="24.6" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_sf_q2_q6" bpmnElement="sf_q2_q6"><di:waypoint x="1210" y="885"/><di:waypoint x="1210" y="950"/><di:waypoint x="1662" y="950"/><bpmndi:BPMNLabel><dc:Bounds x="1224" y="932" width="18.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_q3_q4" bpmnElement="sf_q3_q4"><di:waypoint x="1640" y="860"/><di:waypoint x="1750" y="860"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_sf_q4_q5" bpmnElement="sf_q4_q5"><di:waypoint x="1870" y="860"/><di:waypoint x="1902" y="860"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_mf_p7_q1" bpmnElement="mf_p7_q1"><di:waypoint x="1080" y="335"/><di:waypoint x="1080" y="842"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_mf_p8_q1" bpmnElement="mf_p8_q1"><di:waypoint x="1200" y="460"/><di:waypoint x="1200" y="760"/><di:waypoint x="1080" y="760"/><di:waypoint x="1080" y="842"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_mf_q3_p11" bpmnElement="mf_q3_p11"><di:waypoint x="1580" y="825"/><di:waypoint x="1580" y="378"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_mf_q6_p12" bpmnElement="mf_q6_p12"><di:waypoint x="1680" y="932"/><di:waypoint x="1680" y="318"/></bpmndi:BPMNEdge>
-<bpmndi:BPMNEdge id="e_mf_q5_w1" bpmnElement="mf_q5_w1"><di:waypoint x="1920" y="842"/><di:waypoint x="1920" y="568"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_mf_p7_q1" bpmnElement="mf_p7_q1"><di:waypoint x="1080" y="335"/><di:waypoint x="1080" y="842"/><bpmndi:BPMNLabel><dc:Bounds x="1086" y="363" width="86.6" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_mf_p8_q1" bpmnElement="mf_p8_q1"><di:waypoint x="1200" y="460"/><di:waypoint x="1200" y="760"/><di:waypoint x="1080" y="760"/><di:waypoint x="1080" y="842"/><bpmndi:BPMNLabel><dc:Bounds x="1206" y="488" width="86.6" height="30"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_mf_q3_p11" bpmnElement="mf_q3_p11"><di:waypoint x="1580" y="825"/><di:waypoint x="1580" y="378"/><bpmndi:BPMNLabel><dc:Bounds x="1586" y="785" width="86.6" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_mf_q6_p12" bpmnElement="mf_q6_p12"><di:waypoint x="1680" y="932"/><di:waypoint x="1680" y="318"/><bpmndi:BPMNLabel><dc:Bounds x="1686" y="892" width="49.4" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e_mf_q5_w1" bpmnElement="mf_q5_w1"><di:waypoint x="1920" y="842"/><di:waypoint x="1920" y="568"/><bpmndi:BPMNLabel><dc:Bounds x="1926" y="802" width="55.6" height="17"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_as_an1_p5" bpmnElement="as_an1_p5"><di:waypoint x="745" y="232"/><di:waypoint x="745" y="325"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_dout_p4_dd1" bpmnElement="dout_p4_dd1"><di:waypoint x="540" y="157"/><di:waypoint x="540" y="175"/></bpmndi:BPMNEdge>
 <bpmndi:BPMNEdge id="e_dout_p14_ds1" bpmnElement="dout_p14_ds1"><di:waypoint x="2620" y="157"/><di:waypoint x="2620" y="180"/></bpmndi:BPMNEdge>
